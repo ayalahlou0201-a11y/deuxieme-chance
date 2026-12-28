@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deuxième Chance : colis refusés à prix réduit au Maroc</title>
+<meta name="description" content="Achetez au Maroc des articles de colis refusés, contrôlés et à prix réduit. Carte de transparence sur chaque produit, paiement à la livraison.">
+<link rel="canonical" href="https://deuxieme-chance.pages.dev/">
+<meta property="og:title" content="Deuxième Chance : colis refusés à prix réduit au Maroc">
+<meta property="og:description" content="Achetez au Maroc des articles de colis refusés, contrôlés et à prix réduit. Carte de transparence sur chaque produit, paiement à la livraison.">
+<!-- google-site-verification -->
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&family=Rubik:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body data-racine="">
+<p class="bandeau">Projet étudiant : données fictives, aucune commande n'est livrée.</p>
+<header><a class="logo" href="./">Deuxième <b>Chance</b></a>
+<nav><a class="secondaire" href="./#catalogue">Boutique</a><a class="secondaire" href="gerant">Espace gérant</a><button id="ouvrir-panier" type="button"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Panier (<span id="nb-panier">0</span>)</span></button></nav></header>
+<main>
+<section class="hero"><div><p class="surtitre">Seconde chance, petit prix</p><h1>Colis refusés à prix réduit au Maroc</h1>
+<p>Chaque fiche dit pourquoi le colis est revenu et ce qui a été vérifié. Vous payez à la livraison.</p>
+<div class="actions"><a class="btn cta" href="#catalogue">Voir le catalogue</a><a class="btn clair" href="produits/box-surprise">Box surprise 119 DH</a></div></div>
+<div class="mosaique"><img src="img/sac-a-dos.webp" alt="" width="800" height="800"><img src="img/montre-classique.webp" alt="" width="800" height="800"><img src="img/bouteille-isotherme.webp" alt="" width="800" height="800"><img src="img/box-surprise.webp" alt="" width="800" height="800"></div></section>
+<ul class="atouts"><li><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><div><b>Carte de transparence</b><span>Motif du retour et points vérifiés</span></div></li>
+<li><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.5"/></svg><div><b>Prix réduit fixe</b><span>Le même prix pour tous</span></div></li>
+<li><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><div><b>Paiement à la livraison</b><span>Partout au Maroc (démonstration)</span></div></li></ul>
+<section id="catalogue"><h2>Le catalogue</h2>
+<div class="filtres" role="group" aria-label="Filtrer par catégorie"><button type="button" data-filtre="Tout" aria-pressed="true">Tout</button><button type="button" data-filtre="Maison" aria-pressed="false">Maison</button><button type="button" data-filtre="Téléphone" aria-pressed="false">Téléphone</button><button type="button" data-filtre="Mode" aria-pressed="false">Mode</button><button type="button" data-filtre="Box" aria-pressed="false">Box</button></div>
+<div class="grille"><article class="carte" data-id="lampe-bureau-led" data-categorie="Maison">
+<a href="produits/lampe-bureau-led"><img src="img/lampe-bureau-led.webp" alt="Lampe de bureau LED issu d'un colis refusé" width="800" height="800" loading="lazy"></a>
+<div class="corps"><p class="etat">Jamais ouvert</p><h3><a href="produits/lampe-bureau-led" style="color:inherit;text-decoration:none">Lampe de bureau LED</a></h3>
+<p class="ligne-prix"><strong class="prix">69 DH</strong><span class="stock" data-stock="lampe-bureau-led"></span></p>
+<button type="button" data-ajouter="lampe-bureau-led">Ajouter</button></div>
+</article><article class="carte" data-id="chargeur-usb-c" data-categorie="Téléphone">
+<a href="produits/chargeur-usb-c"><img src="img/chargeur-usb-c.webp" alt="Chargeur rapide USB-C issu d'un colis refusé" width="800" height="800" loading="lazy"></a>
+<div class="corps"><p class="etat">Jamais ouvert</p><h3><a href="produits/chargeur-usb-c" style="color:inherit;text-decoration:none">Chargeur rapide USB-C</a></h3>
+<p class="ligne-prix"><strong class="prix">65 DH</strong><span class="stock" data-stock="chargeur-usb-c"></span></p>
+<button type="button" data-ajouter="chargeur-usb-c">Ajouter</button></div>
+</article><article class="carte" data-id="support-voiture" data-categorie="Téléphone">
+<a href="produits/support-voiture"><img src="img/support-voiture.webp" alt="Support téléphone voiture issu d'un colis refusé" width="800" height="800" loading="lazy"></a>
+<div class="corps"><p class="etat">Ouvert et vérifié</p><h3><a href="produits/support-voiture" style="color:inherit;text-decoration:none">Support téléphone voiture</a></h3>
+<p class="ligne-prix"><strong class="prix">45 DH</strong><span class="stock" data-stock="support-voiture"></span></p>
+<button type="button" data-ajouter="support-voiture">Ajouter</button></div>
+</article><article class="carte" data-id="sac-a-dos" data-categorie="Mode">
+<a href="produits/sac-a-dos"><img src="img/sac-a-dos.webp" alt="Sac à dos urbain issu d'un colis refusé" width="800" height="800" loading="lazy"></a>
+<div class="corps"><p class="etat">Jamais ouvert</p><h3><a href="produits/sac-a-dos" style="color:inherit;text-decoration:none">Sac à dos urbain</a></h3>
+<p class="ligne-prix"><strong class="prix">109 DH</strong><span class="stock" data-stock="sac-a-dos"></span></p>
+<button type="button" data-ajouter="sac-a-dos">Ajouter</button></div>
+</article><article class="carte" data-id="montre-classique" data-categorie="Mode">
+<a href="produits/montre-classique"><img src="img/montre-classique.webp" alt="Montre classique issu d'un colis refusé" width="800" height="800" loading="lazy"></a>
+<div class="corps"><p class="etat">Ouvert et vérifié</p><h3><a href="produits/montre-classique" style="color:inherit;text-decoration:none">Montre classique</a></h3>
+<p class="ligne-prix"><strong class="prix">129 DH</strong><span class="stock" data-stock="montre-classique"></span></p>
+<button type="button" data-ajouter="montre-classique">Ajouter</button></div>
+</article><article class="carte" data-id="boites-cuisine" data-categorie="Maison">
+<a href="produits/boites-cuisine"><img src="img/boites-cuisine.webp" alt="Lot de boîtes de cuisine issu d'un colis refusé" width="800" height="800" loading="lazy"></a>
+<div class="corps"><p class="etat">Jamais ouvert</p><h3><a href="produits/boites-cuisine" style="color:inherit;text-decoration:none">Lot de boîtes de cuisine</a></h3>
+<p class="ligne-prix"><strong class="prix">69 DH</strong><span class="stock" data-stock="boites-cuisine"></span></p>
+<button type="button" data-ajouter="boites-cuisine">Ajouter</button></div>
+</article><article class="carte" data-id="bouteille-isotherme" data-categorie="Maison">
+<a href="produits/bouteille-isotherme"><img src="img/bouteille-isotherme.webp" alt="Bouteille isotherme issu d'un colis refusé" width="800" height="800" loading="lazy"></a>
+<div class="corps"><p class="etat">Jamais ouvert</p><h3><a href="produits/bouteille-isotherme" style="color:inherit;text-decoration:none">Bouteille isotherme</a></h3>
+<p class="ligne-prix"><strong class="prix">69 DH</strong><span class="stock" data-stock="bouteille-isotherme"></span></p>
+<button type="button" data-ajouter="bouteille-isotherme">Ajouter</button></div>
+</article><article class="carte" data-id="organisateur" data-categorie="Maison">
+<a href="produits/organisateur"><img src="img/organisateur.webp" alt="Organisateur de rangement issu d'un colis refusé" width="800" height="800" loading="lazy"></a>
+<div class="corps"><p class="etat">Ouvert et vérifié</p><h3><a href="produits/organisateur" style="color:inherit;text-decoration:none">Organisateur de rangement</a></h3>
+<p class="ligne-prix"><strong class="prix">49 DH</strong><span class="stock" data-stock="organisateur"></span></p>
+<button type="button" data-ajouter="organisateur">Ajouter</button></div>
+</article><article class="carte" data-id="box-surprise" data-categorie="Box">
+<a href="produits/box-surprise"><img src="img/box-surprise.webp" alt="Box surprise de 3 articles issu d'un colis refusé" width="800" height="800" loading="lazy"></a>
+<div class="corps"><p class="etat">Articles vérifiés</p><h3><a href="produits/box-surprise" style="color:inherit;text-decoration:none">Box surprise de 3 articles</a></h3>
+<p class="ligne-prix"><strong class="prix">119 DH</strong><span class="stock" data-stock="box-surprise"></span></p>
+<button type="button" data-ajouter="box-surprise">Ajouter</button></div>
+</article></div></section>
+<section><h2>Comment ça marche</h2><ol class="etapes"><li>Un colis est refusé ou non récupéré à la livraison.</li><li>Il est contrôlé et reçoit sa carte de transparence.</li><li>Vous commandez, puis vous payez à la réception.</li></ol></section>
+</main>
+<aside id="panier" hidden aria-label="Panier"></aside>
+<footer>Deuxième Chance · Colis refusés à prix réduit au Maroc · Paiement à la livraison<br>Photos d'illustration générées par IA<br><a href="gerant" style="color:#fff">Espace gérant</a></footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

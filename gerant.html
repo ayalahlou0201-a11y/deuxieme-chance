@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace gérant | Deuxième Chance</title>
+<meta name="description" content="Tableau de bord du gérant : commandes, statuts et stock.">
+<link rel="canonical" href="https://deuxieme-chance.pages.dev/gerant">
+<meta property="og:title" content="Espace gérant | Deuxième Chance">
+<meta property="og:description" content="Tableau de bord du gérant : commandes, statuts et stock.">
+<!-- google-site-verification -->
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&family=Rubik:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body data-racine="">
+<p class="bandeau">Projet étudiant : données fictives, aucune commande n'est livrée.</p>
+<header><a class="logo" href="./">Deuxième <b>Chance</b></a>
+<nav><a class="secondaire" href="./#catalogue">Boutique</a><a class="secondaire" href="gerant">Espace gérant</a><button id="ouvrir-panier" type="button"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Panier (<span id="nb-panier">0</span>)</span></button></nav></header>
+<main>
+<h1>Espace gérant</h1>
+<p id="mode" class="note"></p>
+<form id="connexion" hidden><label>E-mail <input type="email" name="email" required autocomplete="username"></label>
+<label>Mot de passe <input type="password" name="motdepasse" required autocomplete="current-password"></label><button>Se connecter</button><p class="erreur" role="alert"></p></form>
+<div id="tableau" hidden>
+<div class="kpis" id="kpis"></div>
+<p><button type="button" id="initialiser">Initialiser le catalogue</button> <button type="button" id="deconnexion">Se déconnecter</button></p>
+<h2>Commandes</h2><div class="defile"><table><thead><tr><th>Date</th><th>Client</th><th>Articles</th><th>Total</th><th>Contrôle</th><th>Statut</th></tr></thead><tbody id="commandes"></tbody></table></div>
+<h2>Stock</h2><div class="defile"><table><thead><tr><th>Produit</th><th>Prix</th><th>Stock</th></tr></thead><tbody id="stock"></tbody></table></div>
+</div>
+</main>
+<aside id="panier" hidden aria-label="Panier"></aside>
+<footer>Deuxième Chance · Colis refusés à prix réduit au Maroc · Paiement à la livraison<br>Photos d'illustration générées par IA<br><a href="gerant" style="color:#fff">Espace gérant</a></footer>
+<script type="module" src="js/gerant.js"></script>
+</body>
+</html>

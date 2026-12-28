@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://deuxieme-chance.pages.dev/sitemap.xml

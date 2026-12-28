@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Un gérant = un document admins/{uid}, créé à la main dans la console.
+    function gerant() {
+      return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+    match /produits/{id} {
+      allow read: if true;
+      allow create, delete: if gerant();
+      // Public : seulement baisser le stock, et seulement avec une nouvelle commande.
+      allow update: if gerant() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock', 'derniereCommande'])
+        && request.resource.data.stock is int
+        && request.resource.data.stock >= 0
+        && resource.data.stock - request.resource.data.stock >= 1
+        && resource.data.stock - request.resource.data.stock <= 5
+        && !exists(/databases/$(database)/documents/commandes/$(request.resource.data.derniereCommande))
+        && existsAfter(/databases/$(database)/documents/commandes/$(request.resource.data.derniereCommande))
+      );
+    }
+    match /commandes/{id} {
+      allow read, update, delete: if gerant();
+      allow create: if request.resource.data.keys().hasOnly(['client','telephone','ville','adresse','email','articles','total','statut','date'])
+        && request.resource.data.keys().hasAll(['client','telephone','ville','adresse','articles','total','statut','date'])
+        && request.resource.data.client is string && request.resource.data.client.size() >= 2 && request.resource.data.client.size() <= 80
+        && request.resource.data.telephone.matches('0[5-7][0-9]{8}')
+        && request.resource.data.ville is string && request.resource.data.ville.size() <= 60
+        && request.resource.data.adresse is string && request.resource.data.adresse.size() <= 200
+        && request.resource.data.get('email', '') is string && request.resource.data.get('email', '').size() <= 100
+        && request.resource.data.articles is list && request.resource.data.articles.size() >= 1 && request.resource.data.articles.size() <= 9
+        && request.resource.data.total is int && request.resource.data.total > 0 && request.resource.data.total <= 10000
+        && request.resource.data.statut == 'En attente'
+        && request.resource.data.date == request.time;
+    }
+  }
+}

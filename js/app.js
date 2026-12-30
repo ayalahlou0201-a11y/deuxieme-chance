@@ -51,6 +51,9 @@ panneau.append(
   el('button', { type: 'button', className: 'clair', textContent: 'Fermer', onclick: () => (panneau.hidden = true) }),
   el('h2', { textContent: 'Votre panier' }), liste, total, formulaire);
 
+// Gardé à l'écran même quand Firestore renvoie le nouveau stock et redessine le panier.
+let merci = '';
+
 function dessiner() {
   let somme = 0;
   liste.replaceChildren(...Object.entries(panier).filter(([id]) => produit(id)).map(([id, q]) => {
@@ -63,7 +66,9 @@ function dessiner() {
         ` ${q} `,
         el('button', { type: 'button', textContent: '+', ariaLabel: 'Ajouter un', onclick: () => changer(id, 1) })));
   }));
-  total.textContent = somme ? `Total : ${somme} DH (${MAX} unités maximum par article)` : 'Le panier est vide.';
+  if (somme) merci = '';
+  if (merci) liste.replaceChildren(el('p', { className: 'note', textContent: merci }));
+  total.textContent = somme ? `Total : ${somme} DH (${MAX} unités maximum par article)` : merci ? '' : 'Le panier est vide.';
   formulaire.hidden = !somme;
 }
 
@@ -75,9 +80,9 @@ formulaire.addEventListener('submit', async ev => {
   try {
     const c = await commander(client, Object.entries(panier).map(([id, qte]) => ({ id, qte })));
     panier = {}; sauver(); compter(); formulaire.reset();
-    if (!enLigne) suivreProduits(recevoir); else dessiner();
-    liste.replaceChildren(el('p', { className: 'note', textContent: `Merci ! Commande ${c.id} enregistrée, total ${c.total} DH. Livraison estimée : 2 à 4 jours.` }));
-    total.textContent = '';
+    merci = `Merci ! Commande ${c.id} enregistrée, total ${c.total} DH. Livraison estimée : 2 à 4 jours.`;
+    if (!enLigne) suivreProduits(recevoir);
+    dessiner();
   } catch (e) {
     message.textContent = e.message || 'La commande a échoué. Réessayez.';
   } finally { bouton.disabled = false; }

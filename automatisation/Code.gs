@@ -10,10 +10,11 @@ function installer() {
   ScriptApp.newTrigger('alerteStock').timeBased().everyMinutes(10).create();
   ScriptApp.newTrigger('confirmerCommandes').timeBased().everyMinutes(5).create();
   ScriptApp.newTrigger('rapportHebdo').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(8).create();
+  alerteStock(); confirmerCommandes(); rapportHebdo(); // premier passage immédiat
 }
 
 function lire_(collection) {
-  const r = UrlFetchApp.fetch(BASE + collection + '?pageSize=300', { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() } });
+  const r = UrlFetchApp.fetch(BASE + collection + '?pageSize=300', { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), 'x-goog-user-project': PROJET } });
   return (JSON.parse(r.getContentText()).documents || []).map(d => Object.assign({ id: d.name.split('/').pop(), cree: d.createTime }, champs_(d.fields)));
 }
 function champs_(f) { const o = {}; Object.keys(f || {}).forEach(k => o[k] = valeur_(f[k])); return o; }

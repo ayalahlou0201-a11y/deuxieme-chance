@@ -3,7 +3,7 @@
 Usage : python3 outils/generer.py [URL_DU_SITE]"""
 import json, sys, html, pathlib
 R = pathlib.Path(__file__).resolve().parent.parent
-URL = (sys.argv[1] if len(sys.argv) > 1 else "https://deuxieme-chance.pages.dev").rstrip("/")
+URL = (sys.argv[1] if len(sys.argv) > 1 else "https://2chance.xyz").rstrip("/")
 jf, ov = "Jamais ouvert", "Ouvert et vérifié"
 def p(i, nom, cat, prix, stock, etat, motif, verif, desc):
     return dict(id=i, nom=nom, categorie=cat, prix=prix, stock=stock, etat=etat, motif=motif,

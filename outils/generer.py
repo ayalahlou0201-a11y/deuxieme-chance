@@ -34,6 +34,7 @@ def page(chemin, titre, desc, corps, prof="", extra="", index=True, script="app.
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+{'<meta name="google-site-verification" content="1fzgx4eOlTmXsTbdu-3LQAct8ZsQRgaEKgQroM914SE">' if chemin == 'index.html' else ''}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(titre)}</title>
 <meta name="description" content="{e(desc)}">

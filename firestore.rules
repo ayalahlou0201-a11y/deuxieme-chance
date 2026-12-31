@@ -5,6 +5,22 @@ service cloud.firestore {
     function gerant() {
       return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
+    // Vérification des prix : la ligne i doit reprendre le vrai prix du produit.
+    function prixDe(id) {
+      return get(/databases/$(database)/documents/produits/$(id)).data.prix;
+    }
+    function ligneOk(a, i) {
+      return a.size() <= i || (a[i].qte is int && a[i].qte >= 1 && a[i].qte <= 5 && a[i].prix == prixDe(a[i].id));
+    }
+    function montant(a, i) {
+      return a.size() <= i ? 0 : prixDe(a[i].id) * a[i].qte;
+    }
+    function prixCorrects(a, total) {
+      return ligneOk(a, 0) && ligneOk(a, 1) && ligneOk(a, 2) && ligneOk(a, 3) && ligneOk(a, 4)
+        && ligneOk(a, 5) && ligneOk(a, 6) && ligneOk(a, 7) && ligneOk(a, 8)
+        && total == montant(a, 0) + montant(a, 1) + montant(a, 2) + montant(a, 3) + montant(a, 4)
+          + montant(a, 5) + montant(a, 6) + montant(a, 7) + montant(a, 8);
+    }
     match /admins/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow write: if false;
@@ -34,6 +50,7 @@ service cloud.firestore {
         && request.resource.data.get('email', '') is string && request.resource.data.get('email', '').size() <= 100
         && request.resource.data.articles is list && request.resource.data.articles.size() >= 1 && request.resource.data.articles.size() <= 9
         && request.resource.data.total is int && request.resource.data.total > 0 && request.resource.data.total <= 10000
+        && prixCorrects(request.resource.data.articles, request.resource.data.total)
         && request.resource.data.statut == 'En attente'
         && request.resource.data.date == request.time;
     }

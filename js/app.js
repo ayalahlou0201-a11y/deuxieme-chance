@@ -38,6 +38,10 @@ const total = el('p');
 const message = el('p', { className: 'erreur' });
 message.setAttribute('role', 'alert');
 const champ = (label, name, props = {}) => el('label', {}, label, el('input', { name, required: true, ...props }));
+// Champ piège : invisible pour une personne, souvent rempli par les robots simples.
+const piege = el('input', { name: 'dc_piege', tabIndex: -1, autocomplete: 'off' });
+const boitePiege = el('div', { className: 'piege' }, el('label', {}, 'Ne pas remplir', piege));
+boitePiege.setAttribute('aria-hidden', 'true');
 const formulaire = el('form', {},
   el('h3', { textContent: 'Livraison' }),
   champ('Nom complet', 'client', { minLength: 2, maxLength: 80, autocomplete: 'name' }),
@@ -46,6 +50,7 @@ const formulaire = el('form', {},
   champ('Adresse', 'adresse', { maxLength: 200 }),
   champ('E-mail (facultatif, pour le récapitulatif)', 'email', { type: 'email', required: false, maxLength: 100 }),
   el('button', { textContent: 'Commander (paiement à la livraison)' }),
+  boitePiege,
   message);
 panneau.append(
   el('button', { type: 'button', className: 'clair', textContent: 'Fermer', onclick: () => (panneau.hidden = true) }),
@@ -77,7 +82,9 @@ formulaire.addEventListener('submit', async ev => {
   const bouton = formulaire.querySelector('button');
   bouton.disabled = true; message.textContent = '';
   const client = Object.fromEntries([...new FormData(formulaire)].map(([k, v]) => [k, v.trim()]));
+  delete client.dc_piege; // Firestore refuse tout champ inconnu.
   try {
+    if (piege.value) throw new Error('La commande a échoué. Réessayez.');
     const c = await commander(client, Object.entries(panier).map(([id, qte]) => ({ id, qte })));
     panier = {}; sauver(); compter(); formulaire.reset();
     merci = `Merci ! Commande ${c.id} enregistrée, total ${c.total} DH. Livraison estimée : 2 à 4 jours.`;
